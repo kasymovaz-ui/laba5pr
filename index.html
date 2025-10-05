@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счетчик</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #808080; /* Серый фон */
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s ease;
+        }
+        #counter {
+            font-size: 48px;
+            color: #000000; /* Черные цифры изначально */
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+        .button-container {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        #speedUp {
+            background-color: #90EE90; /* Светло-зеленый для кнопки Скорость + */
+        }
+        #speedUp:hover {
+            background-color: #78DA78;
+        }
+        #speedDown {
+            background-color: #FFB6C1; /* Светло-красный для кнопки Скорость - */
+        }
+        #speedDown:hover {
+            background-color: #FF9999;
+        }
+        #reset {
+            background-color: #D3D3D3; /* Светло-серый для кнопки Сброс */
+        }
+        #reset:hover {
+            background-color: #B0B0B0;
+        }
+    </style>
+</head>
+<body>
+    <div id="counter">00:00</div>
+    <div class="button-container">
+        <button id="speedUp">Скорость +</button>
+        <button id="reset">Сброс</button>
+        <button id="speedDown">Скорость -</button>
+    </div>
+    <script>
+        let seconds = 0;
+        let intervalId = null;
+        let speed = 1000; // Начальная скорость: 1 секунда
+
+        const counterDisplay = document.getElementById('counter');
+        const body = document.body;
+
+        function updateCounter() {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            counterDisplay.textContent = `${mins}:${secs}`;
+        }
+
+        function startCounter() {
+            if (intervalId) clearInterval(intervalId);
+            intervalId = setInterval(() => {
+                seconds++;
+                updateCounter();
+            }, speed);
+        }
+
+        document.getElementById('speedUp').addEventListener('click', () => {
+            speed = Math.max(100, speed - 100); // Увеличение скорости (уменьшение интервала)
+            body.style.backgroundColor = '#90EE90'; // Светло-зеленый фон
+            counterDisplay.style.color = '#FF4040'; // Светло-красные цифры
+            startCounter();
+        });
+
+        document.getElementById('speedDown').addEventListener('click', () => {
+            speed += 100; // Уменьшение скорости (увеличение интервала)
+            body.style.backgroundColor = '#FFB6C1'; // Светло-красный фон
+            counterDisplay.style.color = '#00FF7F'; // Светло-зеленые цифры
+            startCounter();
+        });
+
+        document.getElementById('reset').addEventListener('click', () => {
+            seconds = 0;
+            speed = 1000; // Сброс на 1 секунду
+            if (intervalId) clearInterval(intervalId);
+            intervalId = null;
+            updateCounter();
+            body.style.backgroundColor = '#808080'; // Серый фон
+            counterDisplay.style.color = '#000000'; // Черные цифры
+        });
+    </script>
+</body>
+</html>
